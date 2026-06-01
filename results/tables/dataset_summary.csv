@@ -1,0 +1,11 @@
+﻿metric,value
+num_reviews,122792
+num_cards,9793
+avg_reviews_per_card,12.5388
+start_datetime,2018-06-14 06:06:54.122000+00:00
+end_datetime,2022-09-08 13:32:35.386000+00:00
+recall_success_rate,0.895343
+again_count,12851
+hard_count,7118
+good_count,91392
+easy_count,11431
