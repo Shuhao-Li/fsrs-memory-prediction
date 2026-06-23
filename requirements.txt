@@ -1,0 +1,7 @@
+fsrs
+numpy
+pandas
+scikit-learn
+matplotlib
+scipy
+tqdm
