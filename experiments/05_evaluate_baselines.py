@@ -12,6 +12,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT_DIR / "data" / "processed" / "revlog_clean.csv"
 METRICS_PATH = ROOT_DIR / "results" / "tables" / "metrics.csv"
 PARAMS_PATH = ROOT_DIR / "results" / "tables" / "fitted_params.csv"
+PREDICTIONS_PATH = ROOT_DIR / "results" / "tables" / "test_predictions.csv"
 
 
 # 与 src/mini_fsrs.py 中保持一致
@@ -380,6 +381,28 @@ def main():
     metrics_df.to_csv(METRICS_PATH, index=False, encoding="utf-8-sig")
     params_df.to_csv(PARAMS_PATH, index=False, encoding="utf-8-sig")
 
+    prediction_df = test_df[
+        [
+            "card_id",
+            "review_datetime",
+            "elapsed_days",
+            "is_recalled",
+        ]
+    ].copy()
+
+    prediction_df["global_average"] = pred_global
+    prediction_df["logistic_regression"] = pred_logistic
+    prediction_df["simple_fsrs"] = pred_fsrs_global
+    prediction_df["calibrated_simple_fsrs"] = pred_fsrs_global_calibrated
+    prediction_df["mini_fsrs"] = pred_fsrs_card
+    prediction_df["calibrated_mini_fsrs"] = pred_fsrs_card_calibrated
+
+    prediction_df.to_csv(
+        PREDICTIONS_PATH,
+        index=False,
+        encoding="utf-8-sig",
+    )
+
     print()
     print("模型评估结果:")
     print(metrics_df.to_string(index=False))
@@ -391,6 +414,7 @@ def main():
     print()
     print(f"指标结果已保存至: {METRICS_PATH}")
     print(f"参数结果已保存至: {PARAMS_PATH}")
+    print(f"测试集预测结果已保存至: {PREDICTIONS_PATH}")
 
 
 if __name__ == "__main__":
