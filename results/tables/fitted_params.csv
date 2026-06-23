@@ -1,4 +1,4 @@
-model,param,value
+﻿model,param,value
 Global Average Baseline,global_recall_rate,0.9155079149105632
 Logistic Regression Baseline,coef_elapsed_days,-0.27957632606564764
 Logistic Regression Baseline,intercept,2.9223642821688216
