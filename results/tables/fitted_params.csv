@@ -1,0 +1,12 @@
+model,param,value
+Global Average Baseline,global_recall_rate,0.9155079149105632
+Logistic Regression Baseline,coef_elapsed_days,-0.27957632606564764
+Logistic Regression Baseline,intercept,2.9223642821688216
+Calibrated Simple FSRS,calibration_coef,0.10671691517491919
+Calibrated Simple FSRS,calibration_intercept,1.976407760899433
+Simple FSRS Global Stability,best_global_stability,10.782871028589659
+Calibrated Mini FSRS,calibration_coef,0.20483230451293988
+Calibrated Mini FSRS,calibration_intercept,1.671017999532864
+Mini FSRS Card Stability,global_success_median,3.353767
+Mini FSRS Card Stability,best_scale,3.1197103759249907
+Mini FSRS Card Stability,num_cards_with_stability,9725.0
